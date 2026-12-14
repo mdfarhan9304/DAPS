@@ -50,14 +50,15 @@ function Hero() {
   }, [playing]);
   const s = slides[i] ?? slides[0]!;
   return (
-    <section className="relative min-h-[560px] overflow-hidden md:h-[620px] bg-ink text-ink-foreground">
+    <section className="relative min-h-[590px] overflow-hidden bg-ink text-ink-foreground md:h-[680px]">
       {slides.map((sl, k) => (
         <img key={sl.img} src={sl.img} alt={sl.alt} fetchPriority={k === 0 ? "high" : "low"} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${k === i ? "kenburns opacity-100" : "opacity-0"}`} />
       ))}
-      <div className="absolute inset-0 bg-linear-to-r from-ink/90 via-ink/60 to-ink/20" />
-      <div key={i} className="relative mx-auto flex h-full max-w-6xl flex-col justify-center px-5 pb-36 pt-10 md:pb-24 md:pt-0">
+      <div className="absolute inset-0 bg-linear-to-r from-ink/95 via-ink/72 to-ink/25" />
+      <div className="hero-pattern pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+      <div key={i} className="relative mx-auto flex h-full max-w-6xl flex-col justify-center px-5 pb-36 pt-14 md:pb-24 md:pt-0">
         <p className="rise inline-block w-fit border-b-2 border-gold pb-1 text-xs font-semibold uppercase tracking-[0.2em] md:text-sm md:tracking-[0.3em]">{s.eyebrow}</p>
-        <h1 className="rise mt-5 max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl" style={{ animationDelay: "150ms" }}>
+        <h1 className="rise mt-5 max-w-4xl text-5xl font-bold leading-[0.96] sm:text-6xl md:text-7xl" style={{ animationDelay: "150ms" }}>
           {s.a}<span className="text-gold">{s.hl}</span>{s.b}<span className="text-gold">{s.hl2}</span>{s.c}
         </h1>
         <div className="rise mt-6 max-w-xl rounded-xl bg-ink-foreground/10 p-5 backdrop-blur-sm" style={{ animationDelay: "300ms" }}>
@@ -66,8 +67,8 @@ function Hero() {
           <p className="mt-1 text-xs opacity-75">({s.ref})</p>
         </div>
         <div className="rise mt-7 flex flex-wrap gap-3" style={{ animationDelay: "450ms" }}>
-          <Link to="/admissions" className="rounded-full bg-gold px-5 py-3 text-xs font-bold uppercase tracking-wider text-ink md:px-6 md:text-sm hover:opacity-90">Admission 2027–28 →</Link>
-          <Link to="/about" className="rounded-full bg-card px-5 py-3 text-xs font-bold uppercase tracking-wider text-primary md:px-6 md:text-sm hover:bg-secondary">Discover DAPS</Link>
+          <Link to="/admissions" className="button-lift rounded-full bg-gold px-5 py-3 text-xs font-bold uppercase tracking-wider text-gold-foreground md:px-6 md:text-sm">Admission 2027–28 →</Link>
+          <Link to="/about" className="button-lift rounded-full bg-card px-5 py-3 text-xs font-bold uppercase tracking-wider text-primary md:px-6 md:text-sm hover:bg-secondary">Discover DAPS</Link>
         </div>
       </div>
       <div className="absolute bottom-20 left-5 flex items-center gap-2 md:left-auto md:bottom-28 md:right-10">
@@ -85,10 +86,10 @@ function Index() {
     <>
       <Hero />
 
-      <section className="relative z-10 mx-auto -mt-16 grid max-w-6xl gap-5 px-5 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="relative z-10 mx-auto -mt-14 grid max-w-6xl gap-5 px-5 sm:grid-cols-2 lg:-mt-16 lg:grid-cols-4">
         {pillars.map((p, k) => (
           <Reveal key={p.title} delay={k * 120}>
-            <div className="h-full rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-lg rounded-bl-lg bg-secondary p-6 shadow-lg transition hover:-translate-y-2">
+            <div className="h-full rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-lg rounded-bl-lg border border-gold/10 bg-secondary p-6 shadow-[0_16px_32px_color-mix(in_oklab,var(--ink)_16%,transparent)] transition duration-300 hover:-translate-y-2 hover:shadow-xl">
               <div className="flex items-start justify-between">
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-gold text-3xl shadow-[6px_6px_0_var(--card)]">{p.icon}</span>
                 <span className="font-display text-5xl font-light text-gold">0{k + 1}</span>
@@ -100,7 +101,7 @@ function Index() {
         ))}
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-24">
+      <section className="mx-auto max-w-6xl px-5 py-20 md:py-28">
         <Reveal className="text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-gold">Leadership</p>
           <h2 className="mt-2 text-3xl font-bold text-primary md:text-4xl">A Message from the <span className="text-gold">School</span></h2>
@@ -121,12 +122,12 @@ function Index() {
             <p className="leading-relaxed">We are building a school where Muslim girls excel academically, remain rooted in Islamic values and engage with the modern world with knowledge, wisdom, dignity and courage.</p>
             <p className="leading-relaxed">Education here extends beyond examinations — to character, confidence and practical skills. Every girl is encouraged to be ambitious, curious and to use technology responsibly.</p>
             <p className="leading-relaxed"><strong className="text-primary">Our promise:</strong> a DAPS student leaves Class 10 grounded in faith, accomplished in learning, dignified in conduct and prepared for meaningful service.</p>
-            <Link to="/about" className="inline-block rounded-full bg-gold px-6 py-3 text-sm font-bold text-ink">Read more about us →</Link>
+            <Link to="/about" className="button-lift inline-block rounded-full bg-gold px-6 py-3 text-sm font-bold text-gold-foreground">Read more about us →</Link>
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-muted py-24">
+      <section className="site-grain bg-muted py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal className="text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-gold">Our unique approach</p>
@@ -137,7 +138,7 @@ function Index() {
             <Reveal dir="left"><div className="h-full rounded-2xl border-l-4 border-gold bg-card p-8 shadow-sm"><h3 className="text-2xl font-bold text-primary">Our Vision</h3><p className="mt-3 leading-relaxed text-foreground/80">To nurture educated, confident, responsible and morally upright Muslim girls who excel academically and remain rooted in Islamic values.</p></div></Reveal>
             <Reveal dir="right"><div className="h-full rounded-2xl border-l-4 border-gold bg-card p-8 shadow-sm"><h3 className="text-2xl font-bold text-primary">Our Mission</h3><p className="mt-3 leading-relaxed text-foreground/80">High-quality English-medium education, meaningful Islamic learning and strong character development in a safe, caring, exclusively girls' environment.</p></div></Reveal>
           </div>
-          <Reveal dir="zoom" className="mt-10 rounded-2xl bg-primary p-8 text-center text-primary-foreground">
+          <Reveal dir="zoom" className="mt-10 rounded-3xl bg-primary p-8 text-center text-primary-foreground shadow-[0_20px_45px_color-mix(in_oklab,var(--ink)_22%,transparent)] md:p-10">
             <p className="text-lg italic md:text-xl">“Seeking knowledge is an obligation upon every Muslim.”</p>
             <p dir="rtl" lang="ar" className="mt-2 text-2xl text-gold md:text-3xl" style={{ fontFamily: "Amiri, serif" }}>طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</p>
             <p className="mt-2 text-sm opacity-75">— Sunan Ibn Majah</p>
@@ -145,7 +146,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-24">
+      <section className="mx-auto max-w-6xl px-5 py-20 md:py-24">
         <div className="grid gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
           {[["N–10", "Nursery to Class 10"], ["4", "Languages taught"], ["2", "Specialised tracks: Hifz & Hadith"], ["100%", "Female faculty"]].map(([n, l], k) => (
             <Reveal key={l} delay={k * 100} dir="zoom">
@@ -156,7 +157,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-ink py-24 text-ink-foreground">
+      <section className="site-grain bg-ink py-20 text-ink-foreground md:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal className="text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-gold">Moments</p>
@@ -176,13 +177,13 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-24 md:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2 md:py-28">
         <Reveal dir="left"><img src={hostel} alt="Hostel study room" loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl" /></Reveal>
         <Reveal dir="right">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-gold">Residential life</p>
           <h2 className="mt-2 text-4xl font-bold text-primary">A safe home away from home</h2>
           <p className="mt-4 leading-relaxed text-foreground/80">Female wardens day and night, nutritious meals, supervised study, prayer at its proper times and a mobile-free environment with scheduled family contact.</p>
-          <Link to="/school-life" className="mt-6 inline-block rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground">Explore school life →</Link>
+          <Link to="/school-life" className="button-lift mt-6 inline-block rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground">Explore school life →</Link>
         </Reveal>
       </section>
 
@@ -190,11 +191,11 @@ function Index() {
         <Reveal className="mx-auto max-w-6xl px-5 text-center">
           <h3 className="text-xl font-bold text-primary">Quick access to important pages</h3>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to="/about" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-ink">Our Values</Link>
-            <Link to="/academics" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-ink">Curriculum</Link>
-            <Link to="/islamic-studies" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-ink">Hifz & Hadith Tracks</Link>
-            <Link to="/school-life" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-ink">Daily Routine</Link>
-            <Link to="/admissions" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-ink">Admission Process</Link>
+            <Link to="/about" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-gold-foreground">Our Values</Link>
+            <Link to="/academics" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-gold-foreground">Curriculum</Link>
+            <Link to="/islamic-studies" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-gold-foreground">Hifz & Hadith Tracks</Link>
+            <Link to="/school-life" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-gold-foreground">Daily Routine</Link>
+            <Link to="/admissions" className="rounded-full bg-card px-5 py-2.5 text-sm font-semibold text-primary shadow-sm hover:bg-gold hover:text-gold-foreground">Admission Process</Link>
           </div>
         </Reveal>
       </section>

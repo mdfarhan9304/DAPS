@@ -11,6 +11,7 @@ import {
 import { type ReactNode } from "react";
 
 import { SiteHeader, SiteFooter, FloatingAdmission } from "../components/site";
+import schoolLogo from "../assets/daps-girls-school-logo.png";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -93,8 +94,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap" },
-      { rel: "icon", href: "/daps-mark.svg", type: "image/svg+xml" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Amiri:wght@400;700&display=swap" },
+      { rel: "icon", href: schoolLogo, type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -110,6 +111,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         {children}
         <Scripts />
       </body>
@@ -124,7 +126,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
       <SiteFooter />

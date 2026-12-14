@@ -1,0 +1,31 @@
+<div id="daps-contrast-preview">
+  <style>
+    #daps-contrast-preview { --navy: #071866; --pink: #e60070; --ivory: #fffafb; color: var(--navy); font-family: Georgia, serif; }
+    #daps-contrast-preview * { box-sizing: border-box; }
+    #daps-contrast-preview .preview { display: grid; gap: 18px; background: var(--ivory); padding: 18px; }
+    #daps-contrast-preview .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--navy); color: var(--ivory); padding: 12px 18px; font-family: ui-sans-serif, sans-serif; font-size: 13px; }
+    #daps-contrast-preview .notice { color: #ff5aa6; font-weight: 700; }
+    #daps-contrast-preview .brandbar { display: flex; align-items: center; gap: 13px; background: white; padding: 14px 18px; }
+    #daps-contrast-preview .crest { display: grid; place-items: center; width: 50px; height: 50px; border: 4px solid var(--navy); border-radius: 50%; color: var(--pink); font-family: ui-sans-serif, sans-serif; font-weight: 800; letter-spacing: -2px; }
+    #daps-contrast-preview .school { font-size: 25px; font-weight: 700; line-height: 1; }
+    #daps-contrast-preview .tagline { color: var(--pink); font-family: ui-sans-serif, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; margin-top: 5px; text-transform: uppercase; }
+    #daps-contrast-preview .pinkbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--pink); color: var(--ivory); padding: 14px 18px; font-family: ui-sans-serif, sans-serif; font-size: 14px; font-weight: 800; }
+    #daps-contrast-preview .action { border: 1px solid color-mix(in srgb, var(--ivory) 60%, transparent); border-radius: 999px; color: inherit; padding: 8px 13px; font: inherit; background: transparent; }
+    #daps-contrast-preview .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    #daps-contrast-preview .primary { background: var(--pink); border: 0; border-radius: 999px; color: var(--ivory); padding: 12px 18px; font: 700 14px ui-sans-serif, sans-serif; }
+    #daps-contrast-preview .secondary { background: var(--navy); border: 0; border-radius: 999px; color: var(--ivory); padding: 12px 18px; font: 700 14px ui-sans-serif, sans-serif; }
+    #daps-contrast-preview .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font: 700 12px ui-sans-serif, sans-serif; }
+    #daps-contrast-preview .swatch { min-height: 62px; display: flex; align-items: end; padding: 9px; }
+    #daps-contrast-preview .swatch.navy { background: var(--navy); color: var(--ivory); }
+    #daps-contrast-preview .swatch.pink { background: var(--pink); color: var(--ivory); }
+    #daps-contrast-preview .swatch.ivory { background: var(--ivory); border: 1px solid #edd5df; color: var(--navy); }
+    @media (max-width: 480px) { #daps-contrast-preview .school { font-size: 20px; } #daps-contrast-preview .pinkbar, #daps-contrast-preview .topline { align-items: flex-start; flex-direction: column; } }
+  </style>
+  <div class="preview" aria-label="DAPS contrast preview">
+    <div class="topline"><span>Girls of Faith · Women of Purpose</span><span class="notice">Admissions open 2027–28</span></div>
+    <div class="brandbar"><div class="crest" aria-hidden="true">DAPS</div><div><div class="school">DAPS GIRLS SCHOOL</div><div class="tagline">Baheer · Tonk</div></div></div>
+    <div class="pinkbar"><span>Imaan · Ilm · Haya · Ihsan</span><button class="action" type="button">Apply for admission</button></div>
+    <div class="actions"><button class="primary" type="button">Admission 2027–28 →</button><button class="secondary" type="button">Explore school life →</button></div>
+    <div class="swatches"><div class="swatch navy">Navy + ivory</div><div class="swatch pink">Pink + ivory</div><div class="swatch ivory">Ivory + navy</div></div>
+  </div>
+</div>
